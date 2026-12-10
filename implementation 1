@@ -1,0 +1,1914 @@
+# SILVIA PARFUMS — IMPLEMENTATION PLAN
+
+**Versione:** 1.1  
+**Progetto:** Sito ufficiale Silvia Parfums  
+**Tipologia:** Sito vetrina premium con catalogo dinamico  
+**Lingua iniziale:** Italiano  
+**Stato:** Da avviare
+
+---
+
+# 1. PROJECT OVERVIEW
+
+## 1.1 Obiettivo
+
+Progettare e sviluppare il sito ufficiale di Silvia Parfums, un brand di profumeria dal posizionamento premium accessibile, caratterizzato da un'identità elegante, raffinata e riconoscibile.
+
+Il sito dovrà comunicare l'identità del brand, valorizzare le fragranze e accompagnare il visitatore alla scoperta dei prodotti attraverso un'esperienza digitale immersiva.
+
+Il progetto dovrà ispirarsi alla comunicazione visiva dei brand di profumeria di nicchia, mantenendo un'identità originale.
+
+## 1.2 Modello commerciale
+
+Il sito sarà esclusivamente una vetrina digitale.
+
+La vendita dei prodotti avverrà presso il punto vendita fisico.
+
+Non implementare:
+
+- E-commerce.
+- Carrello.
+- Checkout.
+- Pagamenti online.
+- Account clienti.
+- Gestione ordini.
+- Gestione magazzino.
+- Spedizioni.
+- Promozioni commerciali automatizzate.
+- Integrazioni con piattaforme e-commerce.
+
+Non predisporre infrastrutture specifiche per la vendita online.
+
+La scalabilità del progetto deve riguardare esclusivamente il catalogo, i contenuti, le categorie e le collezioni.
+
+---
+
+# 2. BRAND REQUIREMENTS
+
+## 2.1 Identità
+
+- Brand: SILVIA PARFUMS.
+- Settore: Profumeria.
+- Posizionamento: Premium accessibile.
+- Identità: Elegante, contemporanea, araldica e sensoriale.
+- Mercato iniziale: Italia.
+- Canale di vendita: Punto vendita fisico.
+
+## 2.2 Collezione iniziale
+
+- 3 fragranze Uomo.
+- 2 fragranze Donna.
+- Totale: 5 fragranze.
+
+## 2.3 Espansione futura
+
+L'architettura dovrà supportare:
+
+- Nuove fragranze Uomo.
+- Nuove fragranze Donna.
+- Fragranze Unisex.
+- Profumi per ambienti.
+- Diffusori a bastoncini.
+- Spray per ambienti.
+- Candele profumate.
+- Discovery Set.
+- Gift Box.
+- Ulteriori tipologie di prodotto.
+
+Le fragranze Unisex rappresentano un'espansione futura confermata.
+
+Le altre tipologie costituiscono possibili sviluppi del catalogo, con la profumeria per ambienti tra le espansioni previste.
+
+Non imporre limiti applicativi prestabiliti al numero di prodotti, categorie, sottocategorie o collezioni.
+
+---
+
+# 3. TECHNOLOGY STACK
+
+Utilizzare preferibilmente:
+
+| Tecnologia | Funzione |
+|---|---|
+| Next.js App Router | Framework principale |
+| React | Interfaccia utente |
+| TypeScript | Tipizzazione e manutenibilità |
+| Tailwind CSS | Styling e design system |
+| Motion | Animazioni |
+| Supabase PostgreSQL | Database |
+| Supabase Auth | Autenticazione amministrativa |
+| Supabase Storage | Gestione media |
+| Zod | Validazione dei dati |
+| GitHub | Versionamento |
+| Vercel | Hosting proposto |
+
+Utilizzare versioni stabili e reciprocamente compatibili.
+
+Verificare la documentazione ufficiale delle tecnologie prima di procedere con l'installazione.
+
+Evitare dipendenze ridondanti, infrastrutture inutili e complessità non giustificate dalle esigenze del progetto.
+
+L'hosting definitivo dovrà essere approvato prima della pubblicazione.
+
+---
+
+# 4. BRAND IDENTITY & ART DIRECTION
+
+## 4.1 Logo ufficiale
+
+Utilizzare il file originale fornito dal committente:
+
+`logo-silvia-parfums.webp`
+
+Il logo rappresenta uno stemma araldico con corona, leone rampante ed elementi ornamentali.
+
+### Regole vincolanti
+
+- Non ridisegnare il logo.
+- Non modificare lo stemma.
+- Non alterare le proporzioni.
+- Non eliminare elementi araldici.
+- Non sostituire il logo con immagini generate artificialmente.
+- Preservare l'identità cromatica originale.
+- Garantire una corretta leggibilità.
+
+Eventuali ottimizzazioni tecniche devono mantenere integralmente il contenuto grafico.
+
+## 4.2 Direzione artistica
+
+**Contemporary Heritage Luxury**
+
+Combinare:
+
+- Eleganza classica.
+- Minimalismo contemporaneo.
+- Identità araldica.
+- Fotografia cinematografica.
+- Atmosfera sensoriale.
+- Design editoriale.
+- Lusso discreto.
+- Forte riconoscibilità.
+
+Il risultato non deve apparire come un normale template commerciale.
+
+## 4.3 Riferimenti visivi
+
+Analizzare le due immagini fornite dal committente.
+
+### Riferimento 01 — FORME
+
+Elementi da valorizzare:
+
+- Minimalismo editoriale.
+- Pulizia delle composizioni.
+- Gerarchia tipografica.
+- Organizzazione delle informazioni.
+- Ampi spazi negativi.
+- Presentazione fotografica dei prodotti.
+- Alternanza tra immagini e contenuti.
+
+### Riferimento 02 — MAISON VÉSPER
+
+Elementi da valorizzare:
+
+- Atmosfera cinematografica.
+- Identità luxury.
+- Palette scura e ambrata.
+- Illuminazione sofisticata.
+- Storytelling emozionale.
+- Presentazione delle note olfattive.
+- Fotografia immersiva.
+
+Non replicare direttamente nessuno dei due riferimenti.
+
+Creare un design originale e riconoscibile per Silvia Parfums.
+
+---
+
+# 5. DESIGN SYSTEM
+
+## 5.1 Color Palette
+
+Palette preliminare:
+
+| Token | Colore | HEX |
+|---|---|---|
+| Background Primary | Nero assoluto | #111110 |
+| Background Secondary | Antracite | #24221F |
+| Accent Primary | Champagne | #C7B79A |
+| Background Light | Avorio | #F0EBE2 |
+| Accent Secondary | Ambra | #795334 |
+
+Centralizzare i colori attraverso design tokens.
+
+Prevedere ulteriori token semantici per:
+
+- Testi primari.
+- Testi secondari.
+- Bordi.
+- Superfici.
+- Stati interattivi.
+- Focus.
+- Errori.
+- Conferme.
+
+La palette definitiva dovrà essere approvata durante la fase di progettazione grafica.
+
+## 5.2 Typography
+
+Font proposti:
+
+**Cormorant Garamond**
+
+- Titoli.
+- Nomi delle fragranze.
+- Headline.
+- Storytelling.
+- Citazioni editoriali.
+
+**Jost**
+
+- Navigazione.
+- Descrizioni.
+- Pulsanti.
+- Informazioni tecniche.
+- Filtri.
+- Elementi funzionali.
+
+Prevedere una scala tipografica responsive e coerente.
+
+## 5.3 UI Guidelines
+
+- Layout editoriali.
+- Fotografie di grandi dimensioni.
+- Ampi spazi negativi.
+- Bordi sottili.
+- Accenti champagne.
+- Gerarchia visiva chiara.
+- Pulsanti eleganti e riconoscibili.
+- Animazioni discrete.
+- Composizioni asimmetriche controllate.
+- Alternanza equilibrata tra sezioni chiare e scure.
+
+### Elementi da evitare
+
+- Utilizzo eccessivo dell'oro.
+- Decorazioni barocche.
+- Gradienti invasivi.
+- Ombre pesanti.
+- Effetti neon.
+- Glassmorphism eccessivo.
+- Animazioni aggressive.
+- Layout generici da e-commerce.
+- Interfacce sovraccariche.
+
+---
+
+# 6. INFORMATION ARCHITECTURE
+
+## 6.1 Pagine pubbliche
+
+Prevedere:
+
+- Homepage.
+- Catalogo completo.
+- Pagina categoria.
+- Pagina sottocategoria.
+- Pagina collezione.
+- Pagina prodotto.
+- Il Brand.
+- Scent Finder.
+- Contatti e punto vendita.
+- Privacy Policy.
+- Cookie Policy, se necessaria.
+- Pagina 404 personalizzata.
+
+## 6.2 Navigazione iniziale
+
+- Home.
+- Uomo.
+- Donna.
+- Il Brand.
+- Scent Finder.
+- Contatti.
+
+## 6.3 Navigazione futura
+
+Il menu dovrà adattarsi alle categorie effettivamente pubblicate.
+
+Esempio:
+
+- Home.
+- Fragranze.
+  - Uomo.
+  - Donna.
+  - Unisex.
+- Profumeria Ambiente.
+  - Diffusori.
+  - Spray.
+  - Candele.
+- Collezioni.
+- Il Brand.
+- Scent Finder.
+- Contatti.
+
+La navigazione deve supportare categorie di primo livello e relative sottocategorie.
+
+Non mostrare categorie:
+
+- In bozza.
+- Archiviate.
+- Non pubblicate.
+- Prive di prodotti visibili, salvo configurazione esplicita.
+
+Non inserire icone carrello, account cliente o altri riferimenti all'acquisto online.
+
+---
+
+# 7. HOMEPAGE
+
+Realizzare una homepage premium composta da sezioni modulari.
+
+## Section 01 — Header
+
+- Logo ufficiale.
+- Navigazione dinamica.
+- Menu mobile.
+- Ricerca, se necessaria.
+- Header sticky, se coerente con il design approvato.
+- Eventuale variante trasparente sopra la hero.
+
+## Section 02 — Hero
+
+- Fotografia cinematografica.
+- Immagine o video ottimizzato.
+- Headline emozionale.
+- Breve descrizione.
+- CTA per esplorare il catalogo.
+
+Copy provvisorio:
+
+**L'essenza di ciò che siamo.**
+
+Consentire la modifica dei contenuti attraverso il pannello amministrativo.
+
+## Section 03 — Explore Collections
+
+Presentare le categorie o collezioni selezionate.
+
+Al lancio:
+
+- Uomo.
+- Donna.
+
+La sezione dovrà supportare l'introduzione di nuove categorie senza modifiche al codice.
+
+## Section 04 — Featured Fragrances
+
+Mostrare prodotti selezionati dal pannello amministrativo.
+
+Ogni scheda può includere:
+
+- Immagine.
+- Nome.
+- Famiglia olfattiva.
+- Descrizione breve.
+- Collegamento alla pagina prodotto.
+
+Evitare elementi grafici tipici dei negozi online.
+
+## Section 05 — The Brand
+
+Raccontare:
+
+- Identità Silvia Parfums.
+- Origine del progetto.
+- Significato dello stemma.
+- Filosofia del brand.
+- Visione della profumeria.
+
+Non inventare informazioni storiche, certificazioni o dichiarazioni commerciali.
+
+## Section 06 — Find Your Scent
+
+Sezione dedicata alla scoperta delle fragranze.
+
+Presentare:
+
+- Famiglie olfattive.
+- Preferenze personali.
+- Atmosfere.
+- Collegamento al Scent Finder.
+
+## Section 07 — Discover In Store
+
+Presentare il punto vendita fisico.
+
+Prevedere:
+
+- Fotografie.
+- Indirizzo.
+- Orari.
+- Informazioni di contatto.
+- Indicazioni stradali.
+- CTA per scoprire le fragranze in salone.
+
+## Section 08 — Footer
+
+- Logo ufficiale.
+- Navigazione.
+- Contatti.
+- Social network.
+- Informazioni aziendali.
+- Privacy Policy.
+- Cookie Policy, se necessaria.
+- Copyright.
+
+## Requisiti modulari
+
+Le sezioni della homepage devono poter essere:
+
+- Modificate.
+- Riordinate.
+- Attivate.
+- Disattivate.
+- Aggiornate nei contenuti.
+
+Utilizzare una libreria di sezioni predefinite, evitando la complessità di un page builder completo.
+
+---
+
+# 8. DYNAMIC PRODUCT CATALOG
+
+## 8.1 Principio fondamentale
+
+Il catalogo deve essere completamente dinamico.
+
+Nessuna fragranza deve essere codificata direttamente nelle pagine definitive.
+
+Separare logicamente:
+
+- Tipologie di prodotto.
+- Categorie.
+- Sottocategorie.
+- Collezioni.
+- Famiglie olfattive.
+- Note olfattive.
+- Attributi.
+- Formati.
+
+## 8.2 Product Types
+
+Il sistema deve consentire la creazione di nuove tipologie di prodotto.
+
+Esempi:
+
+- Personal Fragrance.
+- Reed Diffuser.
+- Room Spray.
+- Scented Candle.
+- Discovery Set.
+- Gift Box.
+
+Ogni tipologia deve supportare attributi specifici.
+
+## 8.3 Categories
+
+Le categorie devono supportare una struttura gerarchica.
+
+Esempio:
+
+**Profumeria personale**
+
+- Uomo.
+- Donna.
+- Unisex.
+
+**Profumeria per ambienti**
+
+- Diffusori.
+- Spray.
+- Candele.
+
+Le categorie devono essere configurabili attraverso il pannello amministrativo.
+
+## 8.4 Collections
+
+Le collezioni devono essere indipendenti dalle categorie.
+
+Esempi:
+
+- Signature Collection.
+- Summer Collection.
+- Winter Collection.
+- Limited Edition.
+- Heritage Collection.
+
+I nomi riportati sono esclusivamente dimostrativi.
+
+Un prodotto deve poter appartenere contemporaneamente a più collezioni.
+
+## 8.5 Catalog Filters
+
+Prevedere filtri dinamici basati sugli attributi effettivamente disponibili.
+
+Possibili filtri:
+
+- Categoria.
+- Tipologia.
+- Collezione.
+- Famiglia olfattiva.
+- Concentrazione.
+- Formato.
+- Destinazione d'uso.
+
+Nascondere i filtri non pertinenti alla categoria visualizzata.
+
+Non sovraccaricare il catalogo iniziale con filtri inutili.
+
+---
+
+# 9. PRODUCT DETAIL PAGE
+
+Realizzare un template dinamico e modulare.
+
+## 9.1 Fragranze personali
+
+Prevedere:
+
+- Nome del prodotto.
+- Categoria.
+- Immagine principale.
+- Gallery.
+- Descrizione emozionale.
+- Descrizione approfondita.
+- Famiglia olfattiva.
+- Concentrazione.
+- Formati disponibili.
+- Note di testa.
+- Note di cuore.
+- Note di fondo.
+- Piramide olfattiva illustrata.
+- Ingredienti, quando disponibili.
+- Informazioni di utilizzo.
+- Prezzo facoltativo.
+- Fragranze correlate.
+- CTA per scoprire il prodotto in salone.
+
+## 9.2 Profumeria per ambienti
+
+Supportare attributi specifici, come:
+
+- Capacità.
+- Famiglia olfattiva.
+- Note olfattive.
+- Modalità d'utilizzo.
+- Durata indicativa.
+- Dimensione dell'ambiente consigliata.
+- Avvertenze.
+
+Mostrare esclusivamente le informazioni disponibili e fornite dal committente.
+
+## 9.3 CTA
+
+Esempi:
+
+- Scoprilo in salone.
+- Scopri la fragranza.
+- Vieni a provarlo.
+- Dove trovarci.
+
+Non utilizzare:
+
+- Acquista ora.
+- Aggiungi al carrello.
+- Ordina online.
+
+## 9.4 Regole
+
+- Nascondere automaticamente le sezioni prive di contenuto.
+- Supportare tipologie di prodotto differenti.
+- Utilizzare componenti riutilizzabili.
+- Non inventare caratteristiche delle fragranze.
+- Non inventare ingredienti, concentrazioni o prestazioni.
+- Non pubblicare dati dimostrativi come informazioni reali.
+
+---
+
+# 10. OLFACTORY SYSTEM
+
+Implementare una struttura dedicata alla classificazione olfattiva.
+
+## 10.1 Famiglie olfattive
+
+Libreria configurabile.
+
+Esempi:
+
+- Agrumata.
+- Floreale.
+- Legnosa.
+- Ambrata.
+- Aromatica.
+- Gourmand.
+- Cuoiata.
+- Speziata.
+- Acquatica.
+- Chypre.
+- Fougère.
+
+Consentire l'associazione di più famiglie olfattive a un prodotto.
+
+## 10.2 Note olfattive
+
+Prevedere una libreria centralizzata di note.
+
+Ogni nota può includere:
+
+- Nome.
+- Descrizione.
+- Immagine facoltativa.
+- Stato.
+
+## 10.3 Piramide olfattiva
+
+Associare le note ai livelli:
+
+- Testa.
+- Cuore.
+- Fondo.
+
+Realizzare una rappresentazione visiva elegante, responsive e accessibile.
+
+Prevedere anche una rappresentazione testuale.
+
+Non obbligare tutti i prodotti a utilizzare una piramide olfattiva.
+
+---
+
+# 11. SCENT FINDER
+
+Realizzare una guida interattiva per aiutare il visitatore a individuare le fragranze più adatte alle proprie preferenze.
+
+## 11.1 Possibili domande
+
+- Quale famiglia olfattiva preferisci?
+- Quale atmosfera desideri evocare?
+- Preferisci fragranze leggere o intense?
+- In quale occasione utilizzeresti il profumo?
+- Quale stagione preferisci?
+- Quali note olfattive apprezzi?
+
+Utilizzare soltanto domande supportate dagli attributi realmente disponibili.
+
+## 11.2 Recommendation Engine
+
+Implementare un sistema deterministico basato su:
+
+- Attributi dei prodotti.
+- Preferenze selezionate.
+- Filtri.
+- Punteggi di corrispondenza.
+
+Non utilizzare un algoritmo vincolato alle cinque fragranze iniziali.
+
+Non integrare intelligenza artificiale o servizi esterni non necessari.
+
+## 11.3 Risultati
+
+Mostrare:
+
+- Fragranze consigliate.
+- Motivazione della corrispondenza.
+- Immagine.
+- Nome.
+- Famiglia olfattiva.
+- Collegamento alla pagina prodotto.
+
+Non presentare le raccomandazioni come valutazioni oggettive o scientifiche.
+
+Il Scent Finder dovrà poter essere disattivato quando i dati del catalogo non sono sufficienti.
+
+---
+
+# 12. DATABASE ARCHITECTURE
+
+Progettare uno schema PostgreSQL relazionale, scalabile e documentato.
+
+## 12.1 products
+
+Campi indicativi:
+
+- id
+- product_type_id
+- name
+- slug
+- short_description
+- description
+- status
+- featured
+- display_order
+- usage_instructions
+- warnings
+- seo_title
+- seo_description
+- created_at
+- updated_at
+
+## 12.2 product_types
+
+- id
+- name
+- slug
+- description
+- status
+- display_order
+
+## 12.3 categories
+
+- id
+- parent_id
+- name
+- slug
+- description
+- image_id
+- status
+- display_order
+- show_in_navigation
+- seo_title
+- seo_description
+
+## 12.4 collections
+
+- id
+- name
+- slug
+- description
+- image_id
+- status
+- display_order
+- seo_title
+- seo_description
+
+## 12.5 product_categories
+
+Relazione molti-a-molti tra prodotti e categorie.
+
+## 12.6 product_collections
+
+Relazione molti-a-molti tra prodotti e collezioni.
+
+## 12.7 olfactory_families
+
+Libreria delle famiglie olfattive.
+
+## 12.8 product_olfactory_families
+
+Associazione tra prodotti e famiglie olfattive.
+
+## 12.9 olfactory_notes
+
+Libreria delle note olfattive.
+
+## 12.10 product_olfactory_notes
+
+Associazione tra prodotti, note olfattive e livelli della piramide.
+
+Campi indicativi:
+
+- product_id
+- olfactory_note_id
+- note_level
+- display_order
+
+## 12.11 product_formats
+
+Gestione dei formati disponibili.
+
+Campi indicativi:
+
+- id
+- product_id
+- label
+- quantity
+- unit
+- price
+- display_order
+- status
+
+Il prezzo è facoltativo e puramente informativo.
+
+Non introdurre SKU, disponibilità di magazzino o logiche commerciali non necessarie.
+
+## 12.12 media_assets
+
+Gestione centralizzata dei media.
+
+Campi indicativi:
+
+- id
+- storage_path
+- media_type
+- alt_text
+- width
+- height
+- created_at
+
+## 12.13 product_images
+
+Associazione delle immagini ai prodotti.
+
+Campi indicativi:
+
+- product_id
+- media_asset_id
+- display_order
+- is_primary
+
+## 12.14 attribute_definitions
+
+Definizione degli attributi personalizzati.
+
+Campi indicativi:
+
+- id
+- product_type_id
+- name
+- key
+- data_type
+- unit
+- options
+- required
+- filterable
+- display_order
+
+Supportare:
+
+- Testo.
+- Numero.
+- Booleano.
+- Selezione singola.
+- Selezione multipla.
+
+## 12.15 product_attribute_values
+
+Valori degli attributi associati ai prodotti.
+
+Implementare una strategia di validazione coerente con il tipo di dato definito.
+
+## 12.16 site_sections
+
+Gestione delle sezioni modulari.
+
+Campi indicativi:
+
+- id
+- page_key
+- section_type
+- content
+- display_order
+- enabled
+
+## 12.17 site_settings
+
+Gestione delle impostazioni generali:
+
+- Nome del brand.
+- Logo.
+- Contatti.
+- Indirizzo.
+- Orari.
+- Social network.
+- SEO generale.
+- Informazioni aziendali.
+- Configurazioni di navigazione.
+
+## 12.18 Database Requirements
+
+- UUID.
+- Foreign key.
+- Vincoli di unicità.
+- Indici.
+- Migrazioni versionate.
+- Integrità referenziale.
+- Row Level Security.
+- Stati draft, published e archived.
+- Validazione dei dati.
+- Protezione degli accessi amministrativi.
+- Gestione dei media associati.
+- Prevenzione delle categorie gerarchiche cicliche.
+- Gestione sicura dell'eliminazione dei dati.
+
+L'accesso pubblico deve essere limitato ai contenuti pubblicati.
+
+Eventuali categorie o collezioni non pubblicate non devono essere esposte attraverso query pubbliche.
+
+Lo schema è indicativo e dovrà essere validato prima dell'implementazione.
+
+---
+
+# 13. ADMIN DASHBOARD
+
+Realizzare un pannello amministrativo protetto.
+
+Route proposta:
+
+`/admin`
+
+Il design del pannello amministrativo dovrà privilegiare usabilità, semplicità e velocità operativa.
+
+## 13.1 Authentication
+
+- Login amministrativo.
+- Logout.
+- Recupero password.
+- Gestione sessioni.
+- Autorizzazione lato server.
+- Nessuna registrazione pubblica.
+
+## 13.2 Dashboard Overview
+
+Mostrare:
+
+- Numero totale prodotti.
+- Prodotti pubblicati.
+- Prodotti in bozza.
+- Prodotti archiviati.
+- Categorie attive.
+- Collezioni attive.
+
+Non inserire statistiche commerciali.
+
+## 13.3 Product Management
+
+Consentire:
+
+- Creazione prodotto.
+- Modifica prodotto.
+- Duplicazione prodotto.
+- Pubblicazione.
+- Salvataggio in bozza.
+- Archiviazione.
+- Gestione immagini.
+- Gestione descrizioni.
+- Gestione categorie.
+- Gestione collezioni.
+- Gestione formati.
+- Gestione note olfattive.
+- Gestione attributi.
+- Gestione SEO.
+- Selezione prodotti in evidenza.
+- Anteprima prima della pubblicazione.
+
+## 13.4 Product Type Management
+
+Consentire:
+
+- Creazione tipologie.
+- Modifica tipologie.
+- Definizione attributi specifici.
+- Configurazione degli attributi obbligatori.
+- Configurazione degli attributi utilizzabili nei filtri.
+- Gestione visibilità.
+
+## 13.5 Category Management
+
+Consentire:
+
+- Creazione categorie.
+- Creazione sottocategorie.
+- Modifica.
+- Ordinamento.
+- Gestione gerarchia.
+- Gestione immagini.
+- Pubblicazione.
+- Disattivazione.
+- Gestione della presenza nel menu.
+
+## 13.6 Collection Management
+
+Consentire:
+
+- Creazione collezioni.
+- Modifica.
+- Associazione prodotti.
+- Gestione immagini.
+- Ordinamento.
+- Pubblicazione.
+- Archiviazione.
+
+## 13.7 Olfactory Management
+
+Consentire:
+
+- Creazione famiglie olfattive.
+- Modifica famiglie.
+- Creazione note olfattive.
+- Modifica note.
+- Associazione delle note ai prodotti.
+- Gestione immagini.
+
+## 13.8 Media Library
+
+Prevedere:
+
+- Caricamento immagini.
+- Caricamento video, se necessario.
+- Anteprima media.
+- Testi alternativi.
+- Riutilizzo dei media.
+- Sostituzione.
+- Eliminazione sicura.
+- Controllo dei formati.
+- Controllo delle dimensioni.
+
+Impedire la cancellazione accidentale dei media ancora utilizzati.
+
+## 13.9 Content Management
+
+Consentire la modifica di:
+
+- Hero homepage.
+- Titoli.
+- Descrizioni.
+- CTA.
+- Immagini.
+- Sezioni homepage.
+- Prodotti in evidenza.
+- Collezioni in evidenza.
+- Contenuti della pagina Il Brand.
+- Contatti.
+- Orari.
+- Social network.
+- SEO.
+
+## 13.10 Site Settings
+
+Prevedere:
+
+- Impostazioni generali.
+- Configurazione navigazione.
+- Visibilità delle sezioni.
+- Informazioni aziendali.
+- SEO predefinita.
+- Attivazione o disattivazione del Scent Finder.
+
+---
+
+# 14. MEDIA & PHOTOGRAPHY
+
+La fotografia rappresenta un elemento centrale dell'identità digitale.
+
+## 14.1 Collezione Uomo
+
+Direzione fotografica proposta:
+
+- Toni scuri.
+- Nero.
+- Ambra.
+- Bronzo.
+- Pietra.
+- Contrasti cinematografici.
+- Illuminazione controllata.
+
+## 14.2 Collezione Donna
+
+Direzione fotografica proposta:
+
+- Avorio.
+- Champagne.
+- Tessuti delicati.
+- Superfici naturali.
+- Illuminazione morbida.
+- Atmosfera raffinata.
+
+## 14.3 Collezioni future
+
+Non vincolare le direzioni fotografiche alle categorie iniziali.
+
+Consentire la personalizzazione delle immagini e dell'atmosfera di ogni categoria o collezione.
+
+## 14.4 Regole media
+
+- Utilizzare immagini originali dei prodotti quando disponibili.
+- Ottimizzare le immagini.
+- Preservare le proporzioni.
+- Evitare deformazioni.
+- Utilizzare immagini responsive.
+- Configurare testi alternativi.
+- Utilizzare lazy loading dove appropriato.
+- Non pubblicare immagini dimostrative come fotografie dei prodotti reali.
+
+---
+
+# 15. RESPONSIVE DESIGN
+
+Progettare e verificare:
+
+- Smartphone.
+- Tablet.
+- Desktop.
+- Desktop widescreen.
+
+## Requisiti
+
+- Layout responsive.
+- Navigazione touch.
+- Testi leggibili.
+- Pulsanti facilmente utilizzabili.
+- Menu mobile dedicato.
+- Gallery responsive.
+- Piramide olfattiva responsive.
+- Filtri ottimizzati per mobile.
+- Immagini adattabili.
+- Nessun overflow orizzontale.
+- Corretta gestione degli orientamenti dello schermo.
+
+La versione mobile deve essere progettata come un'esperienza autonoma, non come una semplice riduzione del desktop.
+
+---
+
+# 16. MOTION & INTERACTIONS
+
+Implementare animazioni coerenti con il posizionamento del brand.
+
+Possibili effetti:
+
+- Fade-in.
+- Image reveal.
+- Micro-interazioni.
+- Hover delicati.
+- Transizioni tra stati.
+- Animazioni durante lo scrolling.
+- Transizioni delle gallery.
+- Movimenti cinematografici discreti.
+
+## Regole
+
+- Non compromettere la navigazione.
+- Non rallentare il caricamento.
+- Non bloccare lo scrolling.
+- Evitare animazioni eccessive.
+- Rispettare `prefers-reduced-motion`.
+- Privilegiare animazioni performanti.
+- Garantire la fruibilità anche senza animazioni.
+
+---
+
+# 17. SEO & PERFORMANCE
+
+## 17.1 Technical SEO
+
+Implementare:
+
+- Rendering server-side o statico dove appropriato.
+- Metadata dinamici.
+- Title e description.
+- URL descrittivi.
+- Canonical URL.
+- Sitemap XML dinamica.
+- Robots.txt.
+- Open Graph.
+- Structured Data.
+- Breadcrumb.
+- Redirect in caso di modifica degli slug.
+- Pagina 404.
+- Esclusione delle aree amministrative dall'indicizzazione.
+
+I dati strutturati devono riflettere esclusivamente informazioni reali.
+
+Non inventare offerte, recensioni, prezzi o disponibilità.
+
+## 17.2 Performance
+
+- Ottimizzazione immagini WebP e AVIF.
+- Lazy loading.
+- Font ottimizzati.
+- Code splitting.
+- Caching.
+- Revalidazione dei contenuti.
+- Riduzione del JavaScript lato client.
+- Prevenzione del layout shift.
+- Ottimizzazione delle risorse critiche.
+
+## 17.3 Performance Targets
+
+Obiettivi:
+
+- LCP ≤ 2,5 secondi.
+- INP ≤ 200 ms.
+- CLS ≤ 0,1.
+- Lighthouse Performance ≥ 90.
+- Lighthouse Accessibility ≥ 95.
+- Lighthouse SEO ≥ 95.
+
+Gli obiettivi Lighthouse dovranno essere verificati in condizioni di test documentate.
+
+Distinguere i risultati di laboratorio dai dati reali di navigazione, quando disponibili.
+
+---
+
+# 18. SECURITY & PRIVACY
+
+## 18.1 Security
+
+Implementare:
+
+- Supabase Row Level Security.
+- Autorizzazioni lato server.
+- Protezione delle route amministrative.
+- Validazione degli input.
+- Sanitizzazione dei contenuti.
+- Protezione delle operazioni sul database.
+- Gestione sicura delle sessioni.
+- Controlli sui file caricati.
+- Gestione sicura delle variabili d'ambiente.
+- Limitazione degli accessi non autorizzati.
+
+Non esporre chiavi privilegiate nel frontend.
+
+Non inserire credenziali nel repository.
+
+Il pannello amministrativo non deve essere protetto esclusivamente attraverso controlli lato client.
+
+## 18.2 Privacy
+
+Prevedere:
+
+- Privacy Policy.
+- Cookie Policy, secondo le tecnologie effettivamente utilizzate.
+- Gestione del consenso, quando necessaria.
+- Minimizzazione dei dati raccolti.
+- Gestione delle eventuali richieste di contatto.
+
+Evitare servizi di tracciamento non necessari.
+
+Non pubblicare testi legali generici o inventati come documentazione definitiva.
+
+---
+
+# 19. PROJECT STRUCTURE
+
+Struttura indicativa:
+
+```text
+silvia-parfums/
+├── src/
+│   ├── app/
+│   │   ├── (public)/
+│   │   │   ├── page.tsx
+│   │   │   ├── catalogo/
+│   │   │   ├── categorie/
+│   │   │   ├── collezioni/
+│   │   │   ├── prodotti/
+│   │   │   ├── il-brand/
+│   │   │   ├── scent-finder/
+│   │   │   ├── contatti/
+│   │   │   ├── privacy/
+│   │   │   └── cookie-policy/
+│   │   ├── admin/
+│   │   │   ├── login/
+│   │   │   ├── dashboard/
+│   │   │   ├── prodotti/
+│   │   │   ├── tipologie/
+│   │   │   ├── categorie/
+│   │   │   ├── collezioni/
+│   │   │   ├── famiglie-olfattive/
+│   │   │   ├── note-olfattive/
+│   │   │   ├── media/
+│   │   │   ├── contenuti/
+│   │   │   └── impostazioni/
+│   │   └── api/
+│   ├── components/
+│   │   ├── layout/
+│   │   ├── ui/
+│   │   ├── sections/
+│   │   ├── catalog/
+│   │   ├── product/
+│   │   ├── olfactory/
+│   │   ├── motion/
+│   │   └── admin/
+│   ├── features/
+│   │   ├── catalog/
+│   │   ├── products/
+│   │   ├── categories/
+│   │   ├── collections/
+│   │   ├── authentication/
+│   │   ├── media/
+│   │   ├── content/
+│   │   └── scent-finder/
+│   ├── lib/
+│   │   ├── supabase/
+│   │   ├── validation/
+│   │   ├── security/
+│   │   └── seo/
+│   ├── hooks/
+│   ├── types/
+│   ├── styles/
+│   └── config/
+├── public/
+│   ├── brand/
+│   ├── images/
+│   ├── fonts/
+│   └── references/
+├── supabase/
+│   ├── migrations/
+│   └── seed.sql
+├── tests/
+├── docs/
+├── .env.example
+├── .gitignore
+├── README.md
+├── AGENTS.md
+├── IMPLEMENTATION_PLAN.md
+└── PROJECT_STATUS.md
+```
+
+La struttura può essere migliorata durante la validazione architetturale.
+
+Mantenere una chiara separazione tra:
+
+- Interfaccia.
+- Logica applicativa.
+- Accesso ai dati.
+- Validazione.
+- Configurazione.
+- Componenti riutilizzabili.
+
+Non creare cartelle o moduli vuoti privi di utilità immediata.
+
+---
+
+# 20. IMPLEMENTATION ROADMAP
+
+## PHASE 01 — Project Foundation
+
+### Obiettivi
+
+- Verificare l'ambiente di sviluppo.
+- Controllare eventuale codice esistente.
+- Validare lo stack tecnologico.
+- Inizializzare il repository.
+- Configurare Next.js.
+- Configurare TypeScript.
+- Configurare Tailwind CSS.
+- Configurare linting.
+- Configurare variabili d'ambiente.
+- Definire la struttura del progetto.
+- Importare gli asset ufficiali.
+- Creare la documentazione iniziale.
+
+### Deliverables
+
+- Progetto avviabile localmente.
+- Repository configurato.
+- README.md.
+- AGENTS.md.
+- IMPLEMENTATION_PLAN.md.
+- PROJECT_STATUS.md.
+- .env.example.
+
+### Acceptance Criteria
+
+- Installazione completata.
+- Avvio locale funzionante.
+- Build senza errori.
+- Lint senza errori bloccanti.
+- Nessuna credenziale esposta.
+
+---
+
+## PHASE 02 — Art Direction & Design System
+
+### Obiettivi
+
+- Analizzare i riferimenti.
+- Definire l'identità digitale.
+- Definire la palette.
+- Definire la tipografia.
+- Definire design tokens.
+- Progettare i componenti principali.
+- Progettare header e footer.
+- Realizzare il mockup desktop.
+- Realizzare il mockup mobile.
+- Definire l'esperienza visiva.
+
+### Acceptance Criteria
+
+- Logo originale preservato.
+- Direzione artistica coerente.
+- Mockup approvato dal committente.
+- Design system documentato.
+
+Non implementare l'interfaccia definitiva prima dell'approvazione del design.
+
+---
+
+## PHASE 03 — Database & Backend
+
+### Obiettivi
+
+- Configurare Supabase.
+- Validare lo schema relazionale.
+- Creare migrazioni.
+- Configurare foreign key.
+- Configurare indici.
+- Implementare RLS.
+- Configurare Storage.
+- Configurare autenticazione.
+- Creare dati dimostrativi.
+- Generare i tipi TypeScript.
+
+### Acceptance Criteria
+
+- Database funzionante.
+- Migrazioni riproducibili.
+- Accessi pubblici limitati.
+- Accessi amministrativi protetti.
+- Relazioni verificate.
+- Dati dimostrativi separati dai dati reali.
+
+---
+
+## PHASE 04 — Homepage
+
+### Obiettivi
+
+- Implementare header.
+- Implementare hero.
+- Implementare sezioni modulari.
+- Implementare presentazione categorie.
+- Implementare prodotti in evidenza.
+- Implementare storytelling.
+- Implementare sezione punto vendita.
+- Implementare footer.
+
+### Acceptance Criteria
+
+- Fedeltà al design approvato.
+- Contenuti dinamici.
+- Navigazione funzionante.
+- Responsive design.
+- Nessun elemento e-commerce.
+
+---
+
+## PHASE 05 — Dynamic Catalog
+
+### Obiettivi
+
+- Implementare catalogo.
+- Implementare pagine categoria.
+- Implementare sottocategorie.
+- Implementare collezioni.
+- Implementare filtri dinamici.
+- Implementare ricerca, se necessaria.
+- Implementare navigazione dinamica.
+- Gestire categorie non pubblicate.
+
+### Acceptance Criteria
+
+- Prodotti recuperati dal database.
+- Categorie dinamiche.
+- Filtri pertinenti.
+- Nessun catalogo hardcoded.
+- Categorie inattive non visibili.
+
+---
+
+## PHASE 06 — Product Detail Pages
+
+### Obiettivi
+
+- Implementare template prodotto.
+- Implementare gallery.
+- Implementare descrizioni.
+- Implementare famiglie olfattive.
+- Implementare piramide olfattiva.
+- Implementare formati.
+- Implementare attributi dinamici.
+- Implementare prodotti correlati.
+- Implementare CTA per il punto vendita.
+
+### Acceptance Criteria
+
+- Template riutilizzabile.
+- Supporto a differenti tipologie.
+- Sezioni vuote nascoste.
+- Metadata dinamici.
+- Nessuna funzionalità commerciale.
+
+---
+
+## PHASE 07 — Additional Pages
+
+### Obiettivi
+
+- Implementare pagina Il Brand.
+- Implementare Contatti.
+- Implementare Scent Finder.
+- Implementare pagine informative.
+- Implementare pagina 404.
+
+### Acceptance Criteria
+
+- Contenuti coerenti con il brand.
+- Navigazione completa.
+- Scent Finder dinamico.
+- Nessuna informazione inventata.
+
+---
+
+## PHASE 08 — Admin Dashboard
+
+### Obiettivi
+
+- Implementare login.
+- Implementare autorizzazioni.
+- Implementare dashboard.
+- Implementare gestione prodotti.
+- Implementare gestione tipologie.
+- Implementare gestione categorie.
+- Implementare gestione collezioni.
+- Implementare gestione famiglie olfattive.
+- Implementare gestione note.
+- Implementare gestione media.
+- Implementare gestione contenuti.
+- Implementare impostazioni generali.
+
+### Acceptance Criteria
+
+- Gestione autonoma del catalogo.
+- Pubblicazione e archiviazione funzionanti.
+- Operazioni protette.
+- Validazione degli input.
+- Aggiornamento corretto del sito pubblico.
+
+---
+
+## PHASE 09 — Responsive & Motion
+
+### Obiettivi
+
+- Ottimizzare smartphone.
+- Ottimizzare tablet.
+- Ottimizzare desktop.
+- Implementare animazioni.
+- Rifinire micro-interazioni.
+- Verificare accessibilità.
+- Verificare navigazione da tastiera.
+- Rispettare reduced motion.
+
+### Acceptance Criteria
+
+- Nessun overflow.
+- Nessun problema bloccante di layout.
+- Navigazione touch funzionante.
+- Animazioni fluide.
+- Corretta fruibilità senza animazioni.
+
+---
+
+## PHASE 10 — SEO, Security & Performance
+
+### Obiettivi
+
+- Implementare metadata.
+- Implementare sitemap.
+- Implementare robots.txt.
+- Implementare structured data.
+- Ottimizzare immagini.
+- Ottimizzare font.
+- Verificare caching.
+- Verificare sicurezza.
+- Eseguire audit Lighthouse.
+- Correggere criticità.
+
+### Acceptance Criteria
+
+- SEO tecnica funzionante.
+- Pagine amministrative escluse dall'indicizzazione.
+- Sicurezza verificata.
+- Risultati prestazionali documentati.
+
+---
+
+## PHASE 11 — Scalability Testing
+
+Verificare concretamente l'espandibilità del catalogo.
+
+### Test 01 — Espansione Uomo
+
+Aggiungere una quarta fragranza Uomo.
+
+Verificare:
+
+- Pubblicazione.
+- Visualizzazione catalogo.
+- Pagina prodotto.
+- Filtri.
+- SEO.
+
+### Test 02 — Espansione Donna
+
+Aggiungere una nuova fragranza Donna.
+
+### Test 03 — Categoria Unisex
+
+- Creare o attivare la categoria Unisex.
+- Aggiungere una fragranza.
+- Pubblicare la categoria.
+- Verificare la navigazione automatica.
+
+### Test 04 — Profumeria Ambiente
+
+- Creare una nuova categoria.
+- Creare una sottocategoria Diffusori.
+- Creare una nuova tipologia, se necessaria.
+- Definire attributi specifici.
+- Aggiungere un prodotto.
+- Pubblicarlo.
+
+### Test 05 — Collezioni
+
+- Creare una nuova collezione.
+- Associare più prodotti.
+- Associare un prodotto a più collezioni.
+
+### Test 06 — Content Management
+
+- Modificare la hero.
+- Cambiare un'immagine.
+- Riordinare le sezioni.
+- Disattivare una sezione.
+- Modificare un testo.
+- Aggiornare le informazioni di contatto.
+
+### Test 07 — Visibilità
+
+- Archiviare un prodotto.
+- Disattivare una categoria.
+- Verificare la rimozione dal sito pubblico.
+- Verificare l'aggiornamento della navigazione.
+
+### Acceptance Criteria
+
+Tutte le operazioni devono essere eseguibili attraverso il pannello amministrativo senza modificare il codice sorgente, purché utilizzino i tipi di attributi e componenti supportati.
+
+Non pubblicare i dati dimostrativi sul sito ufficiale.
+
+---
+
+## PHASE 12 — Final Testing & Deployment
+
+### Obiettivi
+
+- Test funzionali.
+- Test responsive.
+- Test browser.
+- Test accessibilità.
+- Test database.
+- Test autorizzazioni.
+- Verifica contenuti.
+- Verifica immagini.
+- Verifica SEO.
+- Verifica privacy.
+- Configurazione hosting.
+- Configurazione dominio.
+- Configurazione HTTPS.
+- Deployment.
+- Documentazione amministrativa.
+- Configurazione backup.
+- Documentazione di ripristino.
+
+### Acceptance Criteria
+
+- Nessun errore bloccante.
+- Build production funzionante.
+- Catalogo verificato.
+- Pannello amministrativo funzionante.
+- Accessi protetti.
+- Contenuti reali approvati.
+- Pubblicazione autorizzata dal committente.
+
+---
+
+# 21. TESTING STRATEGY
+
+Prevedere test proporzionati alla complessità del progetto.
+
+## Unit Testing
+
+Verificare:
+
+- Validazione degli attributi.
+- Utility.
+- Logica dei filtri.
+- Logica del Scent Finder.
+- Gestione degli slug.
+
+## Integration Testing
+
+Verificare:
+
+- Accesso al database.
+- Relazioni.
+- Pubblicazione dei prodotti.
+- Gestione categorie.
+- Gestione contenuti.
+- Autorizzazioni.
+- Row Level Security.
+
+## End-to-End Testing
+
+Utilizzare preferibilmente Playwright per verificare:
+
+- Navigazione pubblica.
+- Catalogo.
+- Filtri.
+- Schede prodotto.
+- Login amministrativo.
+- Creazione prodotto.
+- Pubblicazione categoria.
+- Aggiornamento dei contenuti.
+- Esperienza mobile.
+
+Verificare esplicitamente che un utente non autenticato non possa accedere o modificare dati amministrativi.
+
+---
+
+# 22. DEVELOPMENT RULES
+
+Regole vincolanti per Codex:
+
+1. Procedere una fase alla volta.
+2. Non implementare tutte le fasi contemporaneamente.
+3. Non introdurre funzionalità e-commerce.
+4. Non introdurre funzionalità non richieste.
+5. Non modificare decisioni approvate senza motivazione.
+6. Non alterare il logo.
+7. Non inventare informazioni sui prodotti.
+8. Non utilizzare dati statici come soluzione definitiva.
+9. Non utilizzare credenziali hardcoded.
+10. Non esporre informazioni riservate.
+11. Utilizzare componenti riutilizzabili.
+12. Mantenere il codice leggibile.
+13. Documentare le decisioni architetturali.
+14. Utilizzare migrazioni versionate.
+15. Eseguire i test pertinenti.
+16. Non dichiarare completate funzionalità non verificate.
+17. Non modificare sistemi esterni senza autorizzazione.
+18. Non effettuare deployment pubblico senza approvazione.
+19. Non sacrificare la scalabilità del catalogo per velocizzare lo sviluppo.
+20. Evitare overengineering.
+
+---
+
+# 23. PROJECT DOCUMENTATION
+
+Mantenere aggiornati i seguenti file.
+
+## IMPLEMENTATION_PLAN.md
+
+Documento principale contenente:
+
+- Requisiti.
+- Architettura.
+- Roadmap.
+- Regole di sviluppo.
+- Criteri di completamento.
+
+## PROJECT_STATUS.md
+
+Registro aggiornato dell'avanzamento.
+
+Per ogni fase riportare:
+
+- Stato.
+- Attività completate.
+- Attività mancanti.
+- Test effettuati.
+- Problemi rilevati.
+- Decisioni adottate.
+- Prossimo step.
+
+Stati consentiti:
+
+- NOT STARTED.
+- IN PROGRESS.
+- BLOCKED.
+- READY FOR REVIEW.
+- COMPLETED.
+
+## AGENTS.md
+
+Istruzioni persistenti per Codex.
+
+Includere:
+
+- Regole del progetto.
+- Convenzioni del codice.
+- Comandi disponibili.
+- Struttura architetturale.
+- Vincoli del brand.
+- Procedura di sviluppo.
+- Procedura di testing.
+
+## README.md
+
+Includere:
+
+- Descrizione del progetto.
+- Stack tecnologico.
+- Requisiti.
+- Installazione.
+- Configurazione.
+- Avvio locale.
+- Build.
+- Test.
+- Variabili d'ambiente.
+- Deployment.
+
+---
+
+# 24. PHASE COMPLETION REPORT
+
+Al termine di ogni fase fornire:
+
+1. Riepilogo delle attività.
+2. Elenco dei file creati.
+3. Elenco dei file modificati.
+4. Decisioni tecniche.
+5. Test effettuati.
+6. Risultati dei test.
+7. Eventuali errori.
+8. Limitazioni.
+9. Stato della fase.
+10. Prossima fase prevista.
+
+Aggiornare PROJECT_STATUS.md.
+
+Non iniziare la fase successiva senza approvazione esplicita del committente.
+
+---
+
+# 25. DEFINITION OF DONE
+
+Il progetto sarà considerato completato quando:
+
+- Il sito rispetta l'identità visiva di Silvia Parfums.
+- Il logo originale è preservato.
+- Le cinque fragranze iniziali sono presentate correttamente.
+- Il catalogo è completamente dinamico.
+- Le categorie sono gestibili autonomamente.
+- Le collezioni sono gestibili autonomamente.
+- La categoria Unisex può essere introdotta senza modificare il codice.
+- La profumeria per ambienti può essere introdotta senza modificare il codice, utilizzando i componenti e gli attributi supportati.
+- Le schede prodotto sono modulari.
+- I contenuti sono gestibili dal pannello amministrativo.
+- Il sito non contiene funzionalità e-commerce.
+- L'esperienza mobile è completa.
+- Il sito è ottimizzato per SEO.
+- Le prestazioni sono state verificate.
+- Il pannello amministrativo è protetto.
+- I test principali sono stati completati.
+- La documentazione è aggiornata.
+- Non sono presenti errori bloccanti.
+
+---
+
+# 26. INITIAL INSTRUCTION FOR CODEX
+
+Analizza integralmente questo Implementation Plan e tutti gli asset forniti.
+
+Gli asset comprendono:
+
+- Logo ufficiale Silvia Parfums.
+- Immagine di riferimento FORME.
+- Immagine di riferimento MAISON VÉSPER.
+
+Prima di procedere:
+
+1. Analizza l'ambiente di sviluppo.
+2. Verifica eventuali file o repository esistenti.
+3. Valida lo stack tecnologico proposto.
+4. Analizza la fattibilità dell'architettura.
+5. Individua eventuali criticità tecniche.
+6. Proponi miglioramenti motivati.
+7. Preserva tutti i requisiti vincolanti.
+8. Crea IMPLEMENTATION_PLAN.md.
+9. Crea PROJECT_STATUS.md.
+10. Crea AGENTS.md.
+
+Presenta l'architettura tecnica definitiva.
+
+Successivamente procedi esclusivamente con:
+
+**PHASE 01 — Project Foundation**
+
+Non iniziare la fase 02 o le fasi successive senza approvazione.
+
+Il progetto deve rimanere esclusivamente un sito vetrina premium con catalogo dinamico e pannello amministrativo.
+
+La scalabilità deve riguardare prodotti, categorie, collezioni, attributi e contenuti, non funzionalità e-commerce.
+
+**END OF IMPLEMENTATION PLAN**
